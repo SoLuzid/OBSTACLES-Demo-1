@@ -9,6 +9,7 @@ dy = view_yview[0] + 12;
 line = 14;
 
 draw_text(dx, dy, "FPS: " + string(fps_fast));
+
 #define KeyPress_90
 /*"/*'/**//* YYD ACTION
 lib_id=1
@@ -33,6 +34,53 @@ switch (code)
 
     case "demowin":
         room_goto(Demo_End);
+    break;
+
+    case "gokyrago":
+        with (obj_player)
+        {
+            movespeed = 10;
+            jumpspeed = 10;
+            smalljumpspeed = 9;
+        }
+    break;
+
+    case "kyranowslow":
+        with (obj_player)
+        {
+            movespeed = 5;
+            jumpspeed = 7;
+            smalljumpspeed = 6;
+        }
+    break;
+
+    case "suicide":
+        with (obj_player)
+        {
+            if (death_timer == 0)
+            {
+                death_timer = 30;
+                image_index = image_number - 1;
+            }
+        }
+    break;
+
+    case "ragequit":
+        game_end();
+    break;
+
+    case "neverkilled":
+        with (obj_player)
+        {
+            god = true;
+        }
+    break;
+
+    case "likeabird":
+        with (obj_player)
+        {
+            vsp = 100;
+        }
     break;
 
     case "fuckthemusic":

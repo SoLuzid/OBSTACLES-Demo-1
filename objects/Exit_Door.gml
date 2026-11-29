@@ -1,17 +1,30 @@
 #define Create_0
 /*"/*'/**//* YYD ACTION
 lib_id=1
-action_id=541
+action_id=603
 applies_to=self
-invert=0
-arg0=sExit_Door
-arg1=0
-arg2=0
 */
+image_speed = 0;
+image_index = 0;
+is_opening = false;
 #define Collision_Player
 /*"/*'/**//* YYD ACTION
 lib_id=1
-action_id=222
-invert=0
-arg0=21
+action_id=603
+applies_to=self
 */
+if (!is_opening)
+{
+    is_opening = true;
+    image_speed = 1;
+}
+#define Other_7
+/*"/*'/**//* YYD ACTION
+lib_id=1
+action_id=603
+applies_to=self
+*/
+if (is_opening)
+{
+    room_goto_next();
+}
